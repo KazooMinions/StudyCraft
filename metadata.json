@@ -1,0 +1,6 @@
+{
+  "name": "Study Tracker",
+  "description": "A minimalist, premium study tracker with a GitHub-style calendar, focus timers, and statistical dashboards.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

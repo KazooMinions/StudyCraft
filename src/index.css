@@ -1,0 +1,303 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, .font-display {
+  font-family: var(--font-display);
+}
+
+/* MAC STYLE CARDS AND GLOSS */
+.theme-mac .mac-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+  border-radius: 24px;
+}
+.dark .theme-mac .mac-card {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+  border-radius: 24px;
+}
+
+/* MINECRAFT BLOCK THEME SENSATION */
+.theme-minecraft {
+  font-family: var(--font-mono) !important;
+  background-color: #312117 !important; /* Classic loam dirt brown background */
+  background-image: radial-gradient(#4d3324 15%, transparent 16%),
+                    radial-gradient(#4d3324 15%, transparent 16%) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+}
+.dark .theme-minecraft {
+  background-color: #1a120c !important;
+  background-image: radial-gradient(#261a12 15%, transparent 16%),
+                    radial-gradient(#261a12 15%, transparent 16%) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+}
+
+/* MINECRAFT END THEME SENSATION */
+.theme-minecraft_end {
+  font-family: var(--font-mono) !important;
+  background-color: #120321 !important; /* Deep obsidian black/purple background */
+  background-image: radial-gradient(#2d0a4e 15%, transparent 16%),
+                    radial-gradient(#2d0a4e 15%, transparent 16%) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+}
+.dark .theme-minecraft_end {
+  background-color: #0c0214 !important;
+  background-image: radial-gradient(#1a052e 15%, transparent 16%),
+                    radial-gradient(#1a052e 15%, transparent 16%) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+}
+
+/* MINECRAFT NETHER THEME SENSATION */
+.theme-minecraft_nether {
+  font-family: var(--font-mono) !important;
+  background-color: #210505 !important; /* Crimson netherrack background */
+  background-image: radial-gradient(#4a0e0e 15%, transparent 16%),
+                    radial-gradient(#4a0e0e 15%, transparent 16%) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+}
+.dark .theme-minecraft_nether {
+  background-color: #170202 !important;
+  background-image: radial-gradient(#300505 15%, transparent 16%),
+                    radial-gradient(#300505 15%, transparent 16%) !important;
+  background-size: 24px 24px !important;
+  background-position: 0 0, 12px 12px !important;
+}
+
+/* Minecraft global block reset (prevents blowing away themed buttons marked with .exclude-theme-reset) */
+.theme-minecraft *:not(.exclude-theme-reset):not(.exclude-theme-reset *),
+.theme-minecraft_nether *:not(.exclude-theme-reset):not(.exclude-theme-reset *),
+.theme-minecraft_end *:not(.exclude-theme-reset):not(.exclude-theme-reset *) {
+  font-family: var(--font-mono) !important;
+  border-radius: 0px !important;
+  transition: transform 0.05s ease-out, background-color 0s !important; /* Retain retro responsiveness */
+  box-shadow: none !important;
+}
+
+/* Minecraft authentic UI containers */
+.theme-minecraft .mc-card {
+  border: 4px solid #3c3c3c !important;
+  background-color: #c6c6c6 !important;
+  color: #1c1c1c !important;
+  outline: 4px solid #000000 !important;
+  outline-offset: -4px !important;
+  box-shadow: inset -4px -4px 0px #555555, inset 4px 4px 0px #ffffff !important;
+}
+.dark .theme-minecraft .mc-card {
+  border: 4px solid #1a1a1a !important;
+  background-color: #2d2d2d !important;
+  color: #dfdfdf !important;
+  outline: 4px solid #000000 !important;
+  outline-offset: -4px !important;
+  box-shadow: inset -4px -4px 0px #151515, inset 4px 4px 0px #616161 !important;
+}
+
+/* End authentic UI containers - Amethyst and Crying Obsidian style */
+.theme-minecraft_end .mc-card {
+  border: 4px solid #1a0229 !important; /* Obsidian black-purple border */
+  background-color: #2b113a !important; /* Dark amethyst purple card background */
+  color: #f5f3ff !important;
+  outline: 4px solid #000000 !important;
+  outline-offset: -4px !important;
+  box-shadow: inset -4px -4px 0px #14051a, inset 4px 4px 0px #8a3ffc !important; /* Crying Obsidian purple shadow and highlight */
+}
+.dark .theme-minecraft_end .mc-card {
+  border: 4px solid #0b0112 !important;
+  background-color: #1a0725 !important; /* Deeper dark amethyst-obsidian */
+  color: #e0d5fb !important;
+  outline: 4px solid #000000 !important;
+  outline-offset: -4px !important;
+  box-shadow: inset -4px -4px 0px #09000d, inset 4px 4px 0px #6d1beb !important;
+}
+
+/* Nether authentic UI containers - Glistening Crimson & Marbled Redstone style */
+.theme-minecraft_nether .mc-card {
+  border: 4px solid #1a0202 !important; /* Dark red-black obsidian border */
+  background-color: #3a1212 !important; /* Dark blood red block background */
+  color: #fee2e2 !important;
+  outline: 4px solid #000000 !important;
+  outline-offset: -4px !important;
+  box-shadow: inset -4px -4px 0px #1c0505, inset 4px 4px 0px #dc2626 !important; /* Red glistening shadow/highlight */
+}
+.dark .theme-minecraft_nether .mc-card {
+  border: 4px solid #0f0101 !important;
+  background-color: #260a0a !important;
+  color: #fecaca !important;
+  outline: 4px solid #000000 !important;
+  outline-offset: -4px !important;
+  box-shadow: inset -4px -4px 0px #100000, inset 4px 4px 0px #b91c1c !important;
+}
+
+/* Minecraft headers mapping */
+.theme-minecraft .mc-header {
+  background-color: #5c8e32 !important; /* Grass top green */
+  color: #ffffff !important;
+  border: 4px solid #000000 !important;
+  border-bottom: 8px solid #3b5e1b !important;
+  text-shadow: 2px 2px 0px #1e330a;
+  image-rendering: pixelated;
+}
+.dark .theme-minecraft .mc-header {
+  background-color: #3b5e1b !important; /* Deeper moss green */
+  border: 4px solid #000000 !important;
+  border-bottom: 8px solid #1e330a !important;
+  text-shadow: 2px 2px 0px #0b1404;
+}
+
+/* End headers mapping - Nether Portal style */
+.theme-minecraft_end .mc-header {
+  background-color: #5c0f8c !important; /* Portal purple */
+  color: #fcd34d !important; /* Amber gold */
+  border: 4px solid #000000 !important;
+  border-bottom: 8px solid #380459 !important;
+  text-shadow: 2px 2px 0px #1c002e;
+  image-rendering: pixelated;
+}
+.dark .theme-minecraft_end .mc-header {
+  background-color: #3b055a !important; /* Nether portal purple */
+  border: 4px solid #000000 !important;
+  border-bottom: 8px solid #1c002e !important;
+  text-shadow: 2px 2px 0px #0c0014;
+}
+
+/* Nether headers mapping - Molten Magma style */
+.theme-minecraft_nether .mc-header {
+  background-color: #991b1b !important; /* Magma crimson red */
+  color: #fcd34d !important; /* Amber gold */
+  border: 4px solid #000000 !important;
+  border-bottom: 8px solid #5c0a0a !important;
+  text-shadow: 2px 2px 0px #2d0000;
+  image-rendering: pixelated;
+}
+.dark .theme-minecraft_nether .mc-header {
+  background-color: #7f1d1d !important;
+  border: 4px solid #000000 !important;
+  border-bottom: 8px solid #450a0a !important;
+  text-shadow: 2px 2px 0px #1e0000;
+}
+
+/* Minecraft classic menu panels mapping */
+.theme-[#7A5C3E], .theme-minecraft .mc-dirt-panel, .theme-minecraft_nether .mc-dirt-panel, .theme-minecraft_end .mc-dirt-panel {
+  background-color: #4a3525 !important;
+  border: 4px solid #000000 !important;
+  color: #f0f0f0 !important;
+}
+
+/* Minecraft buttons mapping */
+.theme-minecraft .mc-btn {
+  border: 4px solid #000000 !important;
+  background-color: #8c8c8c !important;
+  color: #ffffff !important;
+  text-shadow: 2px 2px 0px #3c3c3c !important;
+  box-shadow: inset -4px -4px 0px #555555, inset 4px 4px 0px #bdbdbd !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+.theme-minecraft .mc-btn:hover {
+  background-color: #9c9c9c !important;
+  box-shadow: inset -4px -4px 0px #636363, inset 4px 4px 0px #cccccc !important;
+  outline: 2px solid #ffffff !important;
+  outline-offset: -6px !important;
+}
+.theme-minecraft .mc-btn:active {
+  background-color: #555555 !important;
+  box-shadow: inset 4px 4px 0px #2e2e2e, inset -4px -4px 0px #7a7a7a !important;
+  text-shadow: 2px 2px 0px #151515 !important;
+  outline: none !important;
+}
+.theme-minecraft .mc-btn-active {
+  background-color: #4e9a3b !important; /* Green glowing block */
+  color: #ffffff !important;
+  text-shadow: 2px 2px 0px #245217 !important;
+  box-shadow: inset -4px -4px 0px #2d6523, inset 4px 4px 0px #8be173 !important;
+  border: 4px solid #000000 !important;
+}
+.theme-minecraft .mc-btn-active:hover {
+  background-color: #5ab144 !important;
+}
+
+/* End buttons mapping */
+.theme-minecraft_end .mc-btn {
+  border: 4px solid #000000 !important;
+  background-color: #390d5c !important; /* Deep obsidian amethyst */
+  color: #fcd34d !important; /* Amber text */
+  text-shadow: 2px 2px 0px #20003b !important;
+  box-shadow: inset -4px -4px 0px #1f0436, inset 4px 4px 0px #a855f7 !important; /* purple highlight */
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+.theme-minecraft_end .mc-btn:hover {
+  background-color: #491475 !important;
+  box-shadow: inset -4px -4px 0px #24053d, inset 4px 4px 0px #c084fc !important;
+  outline: 2px solid #ffffff !important;
+  outline-offset: -6px !important;
+}
+.theme-minecraft_end .mc-btn:active {
+  background-color: #1f0436 !important;
+  box-shadow: inset 4px 4px 0px #0b0014, inset -4px -4px 0px #390d5c !important;
+  text-shadow: 2px 2px 0px #0b0014 !important;
+  outline: none !important;
+}
+.theme-minecraft_end .mc-btn-active {
+  background-color: #7c3aed !important; /* Active purple beacon block style */
+  color: #ffffff !important;
+  text-shadow: 2px 2px 0px #4c1d95 !important;
+  box-shadow: inset -4px -4px 0px #4c1d95, inset 4px 4px 0px #a78bfa !important;
+  border: 4px solid #000000 !important;
+}
+.theme-minecraft_end .mc-btn-active:hover {
+  background-color: #8b5cf6 !important;
+}
+
+/* Nether buttons mapping - Burning Magma Red Style */
+.theme-minecraft_nether .mc-btn {
+  border: 4px solid #000000 !important;
+  background-color: #5c0a0a !important; /* Deep magma red */
+  color: #fcd34d !important; /* Amber text */
+  text-shadow: 2px 2px 0px #2d0000 !important;
+  box-shadow: inset -4px -4px 0px #3c0303, inset 4px 4px 0px #b91c1c !important; /* crimson highlight */
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+}
+.theme-minecraft_nether .mc-btn:hover {
+  background-color: #7f1c1c !important;
+  box-shadow: inset -4px -4px 0px #450505, inset 4px 4px 0px #ef4444 !important;
+  outline: 2px solid #ffffff !important;
+  outline-offset: -6px !important;
+}
+.theme-minecraft_nether .mc-btn:active {
+  background-color: #3b0303 !important;
+  box-shadow: inset 4px 4px 0px #1a0101, inset -4px -4px 0px #5c0a0a !important;
+  text-shadow: 2px 2px 0px #1a0101 !important;
+  outline: none !important;
+}
+.theme-minecraft_nether .mc-btn-active {
+  background-color: #dc2626 !important; /* Active burning beacon block style */
+  color: #ffffff !important;
+  text-shadow: 2px 2px 0px #7f1d1d !important;
+  box-shadow: inset -4px -4px 0px #7f1d1d, inset 4px 4px 0px #fca5a5 !important;
+  border: 4px solid #000000 !important;
+}
+.theme-minecraft_nether .mc-btn-active:hover {
+  background-color: #ef4444 !important;
+}
+

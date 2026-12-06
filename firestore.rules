@@ -1,0 +1,157 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net: Default Deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Global Safety Helpers
+    function isValidId(id) { 
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$'); 
+    }
+    function isSignedIn() { 
+      return request.auth != null; 
+    }
+    function isOwner(userId) { 
+      return isSignedIn() && request.auth.uid == userId; 
+    }
+    
+    // Standalone Validation Blueprints
+    function isValidUser(data) {
+      return (!('email' in data) || data.email == null || (data.email is string && data.email.size() <= 254))
+        && (!('weeklyReports' in data) || data.weeklyReports is bool)
+        && (!('monthlyReports' in data) || data.monthlyReports is bool)
+        && (!('shareCalendar' in data) || data.shareCalendar is bool)
+        && (!('macWallpaper' in data) || (data.macWallpaper is string && data.macWallpaper.size() <= 64))
+        && (!('enableAiCompanion' in data) || data.enableAiCompanion is bool)
+        && (!('enableCameraDetection' in data) || data.enableCameraDetection is bool)
+        && (!('displayName' in data) || data.displayName == null || (data.displayName is string && data.displayName.size() <= 100))
+        && (!('profilePhoto' in data) || data.profilePhoto == null || (data.profilePhoto is string && data.profilePhoto.size() <= 250000))
+        && (!('quickNote' in data) || data.quickNote == null || (data.quickNote is string && data.quickNote.size() <= 50000))
+        && (!('goal' in data) || (data.goal is map && data.goal.dailyHours is number && data.goal.weeklyHours is number))
+        && (!('notebookSources' in data) || (data.notebookSources is list && data.notebookSources.size() <= 100));
+    }
+
+    function isValidStudySession(data) {
+      return data.id is string && data.id.size() <= 128 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+        && data.duration is number && data.duration >= 0
+        && data.timestamp is number
+        && (!('subjectId' in data) || data.subjectId == null || data.subjectId == '' || (data.subjectId is string && data.subjectId.size() <= 128 && data.subjectId.matches('^[a-zA-Z0-9_\\-]+$')))
+        && (!('notes' in data) || data.notes == null || (data.notes is string && data.notes.size() <= 5000))
+        && (!('task' in data) || data.task == null || (data.task is string && data.task.size() <= 1000));
+    }
+
+    function isValidSubject(data) {
+      return data.id is string && data.id.size() <= 128 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.name is string && data.name.size() <= 64
+        && data.color is string && data.color.size() <= 32;
+    }
+
+    function isValidCountdown(data) {
+      return data.id is string && data.id.size() <= 128 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.name is string && data.name.size() <= 128
+        && data.emoji is string && data.emoji.size() <= 16
+        && data.date is string && data.date.size() <= 32
+        && (!('color' in data) || (data.color is string && data.color.size() <= 32));
+    }
+
+    function isValidLiveTimer(data) {
+      return (!('mode' in data) || (data.mode is string && data.mode.size() <= 32))
+        && (!('state' in data) || (data.state is string && data.state.size() <= 32))
+        && (!('elapsed' in data) || data.elapsed is number)
+        && (!('presetSeconds' in data) || data.presetSeconds is number)
+        && (!('pomoPhase' in data) || (data.pomoPhase is string && data.pomoPhase.size() <= 32))
+        && (!('pomoRoundsDone' in data) || data.pomoRoundsDone is number)
+        && (!('taskInput' in data) || (data.taskInput is string && data.taskInput.size() <= 500))
+        && (!('runStartedAt' in data) || data.runStartedAt is number)
+        && (!('clientId' in data) || (data.clientId is string && data.clientId.size() <= 128))
+        && (!('updatedAt' in data) || data.updatedAt is number);
+    }
+
+    // 3. User document access profile
+    match /users/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) 
+        && isValidId(userId)
+        && isValidUser(request.resource.data);
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUser(request.resource.data)
+        && (!('email' in resource.data) || !('email' in request.resource.data) || request.resource.data.email == resource.data.email);
+      allow delete: if false;
+    }
+
+    // 4. Study Sessions access rules
+    match /users/{userId}/sessions/{sessionId} {
+      allow list, get: if isOwner(userId) 
+        || (exists(/databases/$(database)/documents/users/$(userId)) && get(/databases/$(database)/documents/users/$(userId)).data.shareCalendar == true);
+      
+      allow create: if isOwner(userId)
+        && isValidId(sessionId)
+        && request.resource.data.id == sessionId
+        && isValidStudySession(request.resource.data);
+
+      allow update: if isOwner(userId)
+        && isValidId(sessionId)
+        && request.resource.data.id == sessionId
+        && isValidStudySession(request.resource.data)
+        && request.resource.data.id == resource.data.id; // Immortal ID check
+
+      allow delete: if isOwner(userId);
+    }
+
+    // 5. Subjects access rules
+    match /users/{userId}/subjects/{subjectId} {
+      allow list, get: if isOwner(userId) 
+        || (exists(/databases/$(database)/documents/users/$(userId)) && get(/databases/$(database)/documents/users/$(userId)).data.shareCalendar == true);
+
+      allow create: if isOwner(userId)
+        && isValidId(subjectId)
+        && request.resource.data.id == subjectId
+        && isValidSubject(request.resource.data);
+
+      allow update: if isOwner(userId)
+        && isValidId(subjectId)
+        && request.resource.data.id == subjectId
+        && isValidSubject(request.resource.data)
+        && request.resource.data.id == resource.data.id; // Immortal ID check
+
+      allow delete: if isOwner(userId);
+    }
+
+    // 6. Countdowns access rules
+    match /users/{userId}/countdowns/{countdownId} {
+      allow list, get: if isOwner(userId);
+
+      allow create: if isOwner(userId)
+        && isValidId(countdownId)
+        && request.resource.data.id == countdownId
+        && isValidCountdown(request.resource.data);
+
+      allow update: if isOwner(userId)
+        && isValidId(countdownId)
+        && request.resource.data.id == countdownId
+        && isValidCountdown(request.resource.data)
+        && request.resource.data.id == resource.data.id; // Immortal ID check
+
+      allow delete: if isOwner(userId);
+    }
+
+    // 7. Live Timer state access rules
+    match /users/{userId}/liveTimer/{documentId} {
+      allow read: if isOwner(userId);
+      
+      allow create: if isOwner(userId)
+        && isValidId(documentId)
+        && isValidLiveTimer(request.resource.data);
+
+      allow update: if isOwner(userId)
+        && isValidId(documentId)
+        && isValidLiveTimer(request.resource.data);
+
+      allow delete: if isOwner(userId);
+    }
+  }
+}

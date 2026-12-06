@@ -1,0 +1,199 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile with goals and report delivery options",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "emailVerified": {
+          "type": "boolean",
+          "description": "Indicates if the email has been verified"
+        },
+        "weeklyReports": {
+          "type": "boolean",
+          "description": "Receive weekly study report emails"
+        },
+        "monthlyReports": {
+          "type": "boolean",
+          "description": "Receive monthly study report emails"
+        },
+        "dailyGoalHours": {
+          "type": "number",
+          "description": "Daily study target in hours"
+        },
+        "weeklyGoalHours": {
+          "type": "number",
+          "description": "Weekly study target in hours"
+        },
+        "macWallpaper": {
+          "type": "string",
+          "description": "Selected Mac desktop background theme"
+        },
+        "enableAiCompanion": {
+          "type": "boolean",
+          "description": "Toggle to show or hide the AI Study Partner and Notebook module"
+        },
+        "shareCalendar": {
+          "type": "boolean",
+          "description": "Toggle to allow public viewing/embedding of study sessions"
+        },
+        "notebookSources": {
+          "type": "array",
+          "description": "User-supplied text notes and document snippets representing Notebook sources"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name or username chosen by the user"
+        },
+        "profilePhoto": {
+          "type": "string",
+          "description": "Base64 encoded string or URL of the user's uploaded avatar"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update"
+        }
+      },
+      "required": ["email", "weeklyReports", "monthlyReports"]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "A single logged study session",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DD"
+        },
+        "duration": {
+          "type": "number",
+          "description": "Duration of study session in seconds"
+        },
+        "timestamp": {
+          "type": "number",
+          "description": "Epoch millisecond when logged"
+        },
+        "subjectId": {
+          "type": "string",
+          "description": "Reference to Subject ID if any"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "task": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "date", "duration", "timestamp"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "A subject study category or tag",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "color": {
+          "type": "string"
+        }
+      },
+      "required": ["id", "name", "color"]
+    },
+    "Countdown": {
+      "title": "Countdown",
+      "description": "An exam countdown timer or study deadline",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "emoji": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string",
+          "description": "YYYY-MM-DDTHH:MM"
+        },
+        "color": {
+          "type": "string",
+          "description": "Custom color hex or name"
+        }
+      },
+      "required": ["id", "name", "emoji", "date"]
+    },
+    "LiveTimer": {
+      "title": "LiveTimer",
+      "description": "Real-time state tracking of the focus timer for multi-device sync",
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "elapsed": {
+          "type": "number"
+        },
+        "presetSeconds": {
+          "type": "number"
+        },
+        "pomoPhase": {
+          "type": "string"
+        },
+        "pomoRoundsDone": {
+          "type": "number"
+        },
+        "taskInput": {
+          "type": "string"
+        },
+        "runStartedAt": {
+          "type": "number"
+        },
+        "clientId": {
+          "type": "string"
+        },
+        "updatedAt": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Detailed user preferences and stats"
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": "StudySession",
+      "description": "Subcollection of study tracker history entries"
+    },
+    "/users/{userId}/subjects/{subjectId}": {
+      "schema": "Subject",
+      "description": "Subcollection of custom tags and study categories"
+    },
+    "/users/{userId}/countdowns/{countdownId}": {
+      "schema": "Countdown",
+      "description": "Subcollection of user exam markers and deadlines"
+    },
+    "/users/{userId}/liveTimer/{documentId}": {
+      "schema": "LiveTimer",
+      "description": "Real-time sync of timer block states across personal devices"
+    }
+  }
+}
